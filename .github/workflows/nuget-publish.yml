@@ -181,5 +181,10 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists, skipping"
           else
-            gh release create "$TAG" --generate-notes --title "$TAG"
+            # --target: without it the tag goes onto whatever commit is the head of main when
+            # this step runs. A commit pushed meanwhile then carries this run's tag, and its own
+            # run reads "HEAD is tagged", packs the old version again and publishes nothing; that
+            # lost ANcpLua.NET.Sdk 4.2.0 on 2026-12-10. This run packed GITHUB_SHA (the checkouts
+            # above take no ref), so the tag goes there. An existing tag stays where it is.
+            gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes --title "$TAG"
           fi
