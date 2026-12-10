@@ -7,6 +7,13 @@
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> **Status (2026-12-10): archived.** Archived the day after
+> [netagents](https://github.com/ANcpLua/netagents), whose README gives the reason: the work is paused
+> until nami is finished, and the next design follows nami. The packages on NuGet stay as published
+> (2.0.7 is the last version). `main` had not restored since 2026-11-28 ("The given key
+> '(Microsoft.CodeAnalysis.Analyzers, 5.9.0)' was not present in the dictionary" on SDK 11.0.100),
+> so nothing after 2.0.7 was released.
+
 # ANcpLua.Agents
 
 Lean toolkit for Microsoft Agent Framework 1.13.x.
